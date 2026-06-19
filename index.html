@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria Multimèdia Accessible</title>
+    <style>
+        /* CSS Minimitzat (R09) - No hi ha CSS sense emprar (R02) */
+        :root{--c-bg:#fff;--c-txt:#222;--c-acc:#005;--c-lk:#00e}
+        *{box-sizing:border-box}
+        body{font-family:system-ui,sans-serif;margin:0;line-height:1.6;background:var(--c-bg);color:var(--c-txt)}
+        a{color:var(--c-lk)}
+        .skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+        .skip-link:focus{position:absolute;left:10px;top:10px;width:auto;height:auto;padding:8px;background:#000;color:#fff;z-index:1000}
+        header,footer{background:#f4f4f4;padding:1rem;text-align:center}
+        nav ul{list-style:none;padding:0;display:flex;justify-content:center;gap:1rem}
+        main{max-width:800px;margin:0 auto;padding:1rem}
+        .media-container{margin-bottom:2rem}
+        img,picture,video{max-width:100%;height:auto;display:block;margin:0 auto}
+        /* Focus visible per accessibilitat (WCAG 2.4.7) */
+        a:focus,button:focus{outline:3px solid var(--c-acc);outline-offset:2px}
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Salta al contingut principal</a>
+    <header>
+        <h1>Galeria Multimèdia Accessible</h1>
+        <nav aria-label="Navegació principal">
+            <ul>
+                <li><a href="#fotos">Fotografies</a></li>
+                <li><a href="#video">Vídeo</a></li>
+                <li><a href="#audio">Àudio</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content">
+        <section id="fotos" aria-labelledby="titol-fotos" class="media-container">
+            <h2 id="titol-fotos">Fotografies</h2>
+            <p>Galeria d'imatges optimitzades amb càrrega diferida (R07) i disseny responsiu (R08).</p>
+            <!-- R08: Imatges responsives amb srcset -->
+            <!-- R07: Càrrega diferida amb loading="lazy" -->
+            <picture>
+                <source media="(max-width: 600px)" srcset="https://picsum.photos/id/1015/600/400.webp">
+                <source media="(min-width: 601px)" srcset="https://picsum.photos/id/1015/1200/800.webp">
+                <img src="https://picsum.photos/id/1015/1200/800.webp" 
+                     alt="Un paisatge de muntanya amb un llac al fons durant la posta de sol" 
+                     width="1200" height="800" 
+                     loading="lazy" decoding="async">
+            </picture>
+        </section>
+
+        <section id="video" aria-labelledby="titol-video" class="media-container">
+            <h2 id="titol-video">Vídeo</h2>
+            <!-- WCAG: Vídeo amb controls i pistes de subtítols -->
+            <video controls width="1280" height="720" preload="metadata" poster="https://picsum.photos/id/1016/1280/720.webp">
+                <source src="https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4" type="video/mp4">
+                <track kind="subtitles" src="subtitles_ca.vtt" srclang="ca" label="Català">
+                El teu navegador no suporta l'element de vídeo.
+            </video>
+        </section>
+
+        <section id="audio" aria-labelledby="titol-audio" class="media-container">
+            <h2 id="titol-audio">Àudio</h2>
+            <audio controls preload="metadata">
+                <source src="./archivos_mm/alexzavesa-calm-inspiring-technology-logo-short-version-518993.mp3" type="audio/mpeg">
+                El teu navegador no suporta l'element d'àudio.
+            </audio>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Pràctica d'Accessibilitat i Rendiment.</p>
+    </footer>
+
+    <script>
+        // JS Minimitzat (R09) - Només el necessari, sense codi sense emprar (R03)
+        document.addEventListener('DOMContentLoaded',function(){console.log("Web multimèdia carregada correctament");});
+    </script>
+</body>
+</html>
